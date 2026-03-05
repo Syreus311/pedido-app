@@ -10,6 +10,7 @@ spec:
     targetRevision: master
     path: charts/pedido-app
     helm:
+      releaseName: pedido-app
       valueFiles:
         - values.yaml
         - values-dev.yaml
