@@ -6,8 +6,8 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/<your-org>/<your-repo>.git
-    targetRevision: HEAD
+    repoURL: git://host.minikube.internal:9418/pedido-app
+    targetRevision: master
     path: charts/pedido-app
     helm:
       valueFiles:
