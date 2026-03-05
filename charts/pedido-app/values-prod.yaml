@@ -1,35 +1,37 @@
 backend:
   image:
-    tag: "latest"
-  replicaCount: 3
-  resources:
-    requests:
-      cpu: "500m"
-      memory: "1Gi"
-    limits:
-      cpu: "1000m"
-      memory: "2Gi"
-  hpa:
-    enabled: true
-    minReplicas: 3
-    maxReplicas: 10
-    targetCPUUtilizationPercentage: 60
-
-frontend:
+    tag: "1.0"
   replicaCount: 2
   resources:
     requests:
       cpu: "200m"
-      memory: "256Mi"
-    limits:
-      cpu: "400m"
       memory: "512Mi"
+    limits:
+      cpu: "500m"
+      memory: "1Gi"
+  hpa:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 6
+    targetCPUUtilizationPercentage: 60
+
+frontend:
+  image:
+    tag: "1.0"
+  replicaCount: 1
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "128Mi"
+    limits:
+      cpu: "200m"
+      memory: "256Mi"
 
 db:
   postgresql:
     primary:
       persistence:
-        size: 10Gi
+        size: 5Gi
 
 ingress:
   host: "pedido-app.com"
