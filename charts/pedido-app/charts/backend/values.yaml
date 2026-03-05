@@ -1,0 +1,36 @@
+image:
+  repository: pedido-backend
+  tag: "1.0"
+  pullPolicy: Never
+
+replicaCount: 1
+
+service:
+  type: ClusterIP
+  port: 8080
+
+resources:
+  requests:
+    cpu: "100m"
+    memory: "128Mi"
+  limits:
+    cpu: "500m"
+    memory: "512Mi"
+
+db:
+  host: "pedido-app-postgresql"
+  port: "5432"
+  name: "pedidosdb"
+  user: "postgres"
+  password: "postgres"
+
+hpa:
+  enabled: true
+  minReplicas: 1
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 70
+
+ingress:
+  enabled: true
+  className: "nginx"
+  host: "pedido-app.local"

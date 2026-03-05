@@ -1,0 +1,6 @@
+apiVersion: v2
+name: pedido-app
+description: Order management app with PostgreSQL, Spring Boot backend and nginx frontend
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
