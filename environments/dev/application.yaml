@@ -6,8 +6,8 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: git://host.minikube.internal:9418/pedido-app
-    targetRevision: master
+    repoURL: https://github.com/Syreus311/pedido-app.git
+    targetRevision: main
     path: charts/pedido-app
     helm:
       releaseName: pedido-app
