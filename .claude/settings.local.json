@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(minikube start:*)",
+      "Bash(helm repo:*)",
+      "Bash(helm dependency:*)",
+      "Bash(mkdir:*)",
+      "Bash(minikube ip:*)",
+      "Bash(argocd app:*)"
+    ]
+  }
+}
